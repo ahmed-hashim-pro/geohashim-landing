@@ -31,7 +31,7 @@
       </div>
       <div class="grid hero-row">
         <div class="hero-intro">
-          <p class="lede">Software architect with 11 years across TypeScript/Node.js, Python, Go and AWS. I build cloud and release infrastructure, web and mobile products, data systems, and AI agent tooling with hard safety boundaries.</p>
+          <p class="lede">Software architect with 11 years across TypeScript/Node.js, Python, Go and AWS. I build cloud and release infrastructure, web and mobile products, data systems, drone and embedded software, and AI agent tooling with hard safety boundaries.</p>
           <p class="now">Currently a software architect at a drone-operations company.</p>
           <p class="avail">Open to senior engineering and architecture roles (remote).</p>
           <p class="ctas">
@@ -44,13 +44,13 @@
           <h2 class="gate-title" id="gate-title">Nothing crosses the line unchecked</h2>
           <div class="tabs-wrap">
             <div class="tabs" role="tablist" aria-labelledby="gate-title">
-              <button class="tab" type="button" role="tab" id="tab-write" aria-controls="sc-write" aria-selected="true">Agent write<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-ai"/></svg><span class="vh">, </span>AI systems</span></button>
-              <button class="tab" type="button" role="tab" id="tab-commit" aria-controls="sc-commit" aria-selected="false">Database commit<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-data"/></svg><span class="vh">, </span>Data systems</span></button>
+              <button class="tab" type="button" role="tab" id="tab-commit" aria-controls="sc-commit" aria-selected="true">Database commit<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-data"/></svg><span class="vh">, </span>Data systems</span></button>
+              <button class="tab" type="button" role="tab" id="tab-write" aria-controls="sc-write" aria-selected="false">Agent write<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-ai"/></svg><span class="vh">, </span>AI systems</span></button>
+              <button class="tab" type="button" role="tab" id="tab-setpoint" aria-controls="sc-setpoint" aria-selected="false">Aircraft setpoint<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-field"/></svg><span class="vh">, </span>Drones and embedded systems</span></button>
               <button class="tab" type="button" role="tab" id="tab-release" aria-controls="sc-release" aria-selected="false">Release<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-tower"/></svg><span class="vh">, </span>Cloud and release infrastructure</span></button>
               <button class="tab" type="button" role="tab" id="tab-tests" aria-controls="sc-tests" aria-selected="false">Test result<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-tests"/></svg><span class="vh">, </span>Testing and developer tooling</span></button>
               <button class="tab" type="button" role="tab" id="tab-draft" aria-controls="sc-draft" aria-selected="false">Article draft<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-apt"/></svg><span class="vh">, </span>Web and mobile products</span></button>
               <button class="tab" type="button" role="tab" id="tab-answer" aria-controls="sc-answer" aria-selected="false">Model answer<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-ai"/></svg><span class="vh">, </span>AI systems</span></button>
-              <button class="tab" type="button" role="tab" id="tab-incident" aria-controls="sc-incident" aria-selected="false">Incident action<span class="tab-area"><svg aria-hidden="true" focusable="false"><use href="#s-ai"/></svg><span class="vh">, </span>AI systems</span></button>
             </div>
           </div>
 
@@ -207,28 +207,27 @@ WHERE id = 42;</textarea>
             </div>
           </div>
 
-          <div class="scene" id="sc-incident" data-scene="incident" role="tabpanel" aria-labelledby="tab-incident">
+          <div class="scene" id="sc-setpoint" data-scene="setpoint" role="tabpanel" aria-labelledby="tab-setpoint">
             <div class="apron" data-state="held">
               <div class="slot">
                 <div class="card">
                   <div class="card-top">
-                    <p class="card-label">Proposed by the triage agents</p>
+                    <p class="card-label">Proposed by the planner</p>
                     <span class="chip" aria-hidden="true">Held</span>
                   </div>
-                  <p class="card-text"><span><code>scale_up</code> on checkout-api</span></p>
+                  <p class="card-text">Fly from (20, 230, 30) to (280, 100, 30)</p>
                 </div>
               </div>
               <div class="hl" aria-hidden="true"></div>
-              <div class="slot slot-run"><p>Past the line, the action runs through a dry-run adapter.</p></div>
+              <div class="slot slot-run"><p>Past the line, the autopilot flies to it.</p></div>
             </div>
             <div class="gate-side">
-              <p class="status" role="status" aria-live="polite" data-state="held">Held: the remediation waits for a human to approve, edit or reject it.</p>
+              <p class="status" role="status" aria-live="polite" data-state="held">Held: a setpoint is forwarded only if the whole path to it stays inside the flight envelope.</p>
               <div class="actions">
-                <button type="button" class="btn btn-ink" data-act="cross" data-when="held">Approve</button>
-                <button type="button" class="btn" data-act="refuse" data-when="held">Reject</button>
-                <button type="button" class="btn" data-act="reset" data-when="crossed refused" hidden>Start over</button>
+                <button type="button" class="btn btn-ink" data-act="decline" data-when="held">Check the path</button>
+                <button type="button" class="btn" data-act="reset" data-when="declined" hidden>Start over</button>
               </div>
-              <p class="caption">Demo of <a href="https://github.com/ahmed-hashim-pro/triage-graph">triage-graph</a>'s approval gate. It runs on fixture incidents with a dry-run adapter.</p>
+              <p class="caption">Leg 3 of the L-shaped field in <a href="https://github.com/ahmed-hashim-pro/geofence-guard">geofence-guard</a>'s README. The ROS 2 node refuses the setpoint before the vehicle moves, where an autopilot geofence reacts only after the breach.</p>
             </div>
           </div>
           </div>

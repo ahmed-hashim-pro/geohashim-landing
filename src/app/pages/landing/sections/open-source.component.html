@@ -12,8 +12,8 @@
         <div class="panel os-head">
           <h2 id="os-title">Open source</h2>
           <p class="os-lead">Thirty-two public repos with 3,292 passing tests as of October 2026, one dot per test. After three featured repos, the route flies five legs that group the rest by what they do.</p>
-          <nav class="leg-jump" aria-label="Repo groups"><a href="#leg-ai">AI and agents</a><a href="#leg-data">Data and storage</a><a href="#leg-reliability">Reliability in production</a><a href="#leg-gates">Change gates and tooling</a><a href="#leg-field">Drones and field work</a></nav>
-          <p>The three ringed in magenta come first: two agent tools that stop for human approval, and a graph database built from scratch. I ran every suite between 13 and 16 October 2026, and each count matches the repo's CI. Where some tests need a service such as PostgreSQL, Redis or an Android emulator, the panel says so, and where this machine lacks something, such as ROS 2, the panel says that too.</p>
+          <nav class="leg-jump" aria-label="Repo groups"><a href="#leg-data">Data and storage</a><a href="#leg-reliability">Reliability in production</a><a href="#leg-ai">AI and agents</a><a href="#leg-gates">Change gates and tooling</a><a href="#leg-field">Drones and field work</a></nav>
+          <p>The three ringed in magenta come first, one each from data, AI and drones: a graph database built from scratch, an agent tool that stops for human approval, and a flight guard that refuses unsafe setpoints. I ran every suite between 13 and 16 October 2026, and each count matches the repo's CI. Where some tests need a service such as PostgreSQL, Redis or an Android emulator, the panel says so, and where this machine lacks something, such as ROS 2, the panel says that too.</p>
           <ul class="key">
             <li>
               <svg viewBox="-22 -16 44 32" aria-hidden="true" focusable="false"><circle class="k-ring" r="14.5"/><circle class="k-dot" r="1.5"/><circle class="k-dot" cx="3.6" r="1.5"/><circle class="k-dot" cx="-3.6" r="1.5"/><circle class="k-dot" cx="1.8" cy="3.1" r="1.5"/><circle class="k-dot" cx="-1.8" cy="3.1" r="1.5"/><circle class="k-dot" cx="1.8" cy="-3.1" r="1.5"/><circle class="k-dot" cx="-1.8" cy="-3.1" r="1.5"/></svg>
@@ -35,29 +35,28 @@
       <div class="repos-wrap">
         <span class="route-start-m" id="route-start-m" aria-hidden="true"><svg class="vor" viewBox="-14 -14 28 28" focusable="false"><path class="vor-hex" d="M-11 0L-5.5 -9.5L5.5 -9.5L11 0L5.5 9.5L-5.5 9.5Z"/><circle class="vor-dot" r="2.4"/></svg></span>
         <ol class="repos">
-          <li class="repo repo--air" data-side="left" data-n="134" data-ring="Approval gate" style="--x:76%;--x-md:79%">
+          <li class="repo repo--air" data-side="left" data-n="686" data-ring="Atomic transactions" style="--x:75%;--x-md:76%">
             <svg class="ring" aria-hidden="true" focusable="false"></svg>
-            <a class="wp" href="#repo-triage-graph">
+            <a class="wp" href="#repo-atlas-graph-db">
               <canvas aria-hidden="true"></canvas>
-              <span class="wp-label"><span class="wp-name">triage-graph</span><span class="wp-data">Python, 134 tests</span></span>
+              <span class="wp-label"><span class="wp-name">atlas-graph-db</span><span class="wp-data">TypeScript, 686 tests</span></span>
               <span class="vh">, details</span>
             </a>
-            <article class="panel repo-panel" id="repo-triage-graph" tabindex="-1" aria-labelledby="h-triage-graph">
+            <article class="panel repo-panel" id="repo-atlas-graph-db" tabindex="-1" aria-labelledby="h-atlas-graph-db">
               <header class="rp-head">
                 <div class="rp-title">
-                  <h3 id="h-triage-graph">triage-graph</h3>
-                  <p class="tag"><svg aria-hidden="true" focusable="false"><use href="#s-ai"/></svg>AI systems</p>
+                  <h3 id="h-atlas-graph-db">atlas-graph-db</h3>
+                  <p class="tag"><svg aria-hidden="true" focusable="false"><use href="#s-data"/></svg>Data systems</p>
                 </div>
-                <p class="rp-count"><strong>134</strong> passing tests</p>
+                <p class="rp-count"><strong>686</strong> passing tests</p>
               </header>
-              <p>Multi-agent incident triage on LangGraph with a human approval gate enforced in code, plus a CrewAI port and a written comparison of the two.</p>
+              <p>A graph database written from scratch in TypeScript, with a write-ahead log, crash recovery, atomic transactions and a Cypher-like query language (AQL).</p>
               <dl class="rp-data">
-                <dt>Language</dt><dd>Python</dd>
-                <dt>Stack</dt><dd>LangGraph, CrewAI, Pydantic</dd>
-                <dt>Scope</dt><dd>Runs on fixture data.</dd>
-                <dt>Counted with</dt><dd><code>uv run pytest</code> <span class="note">(134 passed, 1 skipped)</span></dd>
+                <dt>Language</dt><dd>TypeScript</dd>
+                <dt>Stack</dt><dd>Node.js, Fastify, Angular</dd>
+                <dt>Counted with</dt><dd><code>pnpm test</code> <span class="note">(468 engine and server tests plus 218 web app tests)</span></dd>
               </dl>
-              <div class="rp-actions"><a class="btn btn-ink" href="/open-source/triage-graph/">How it works<span class="vh">: triage-graph</span></a> <a class="btn" href="https://github.com/ahmed-hashim-pro/triage-graph">View on GitHub<span class="vh">: triage-graph</span></a></div>
+              <div class="rp-actions"><a class="btn btn-ink" href="/open-source/atlas-graph-db/">How it works<span class="vh">: atlas-graph-db</span></a> <a class="btn" href="https://github.com/ahmed-hashim-pro/atlas-graph-db">View on GitHub<span class="vh">: atlas-graph-db</span></a></div>
             </article>
           </li>
           <li class="repo repo--air" data-side="right" data-n="139" data-ring="Writes need approval" style="--x:24%;--x-md:21%">
@@ -85,87 +84,33 @@
               <div class="rp-actions"><a class="btn btn-ink" href="/open-source/sqlguard-mcp/">How it works<span class="vh">: sqlguard-mcp</span></a> <a class="btn" href="https://github.com/ahmed-hashim-pro/sqlguard-mcp">View on GitHub<span class="vh">: sqlguard-mcp</span></a></div>
             </article>
           </li>
-          <li class="repo repo--air" data-side="left" data-n="686" data-ring="Atomic transactions" style="--x:75%;--x-md:76%">
+          <li class="repo repo--air" data-side="left" data-n="96" data-ring="Path inside the fence" style="--x:76%;--x-md:79%">
             <svg class="ring" aria-hidden="true" focusable="false"></svg>
-            <a class="wp" href="#repo-atlas-graph-db">
+            <a class="wp" href="#repo-geofence-guard">
               <canvas aria-hidden="true"></canvas>
-              <span class="wp-label"><span class="wp-name">atlas-graph-db</span><span class="wp-data">TypeScript, 686 tests</span></span>
+              <span class="wp-label"><span class="wp-name">geofence-guard</span><span class="wp-data">C++, 96 tests</span></span>
               <span class="vh">, details</span>
             </a>
-            <article class="panel repo-panel" id="repo-atlas-graph-db" tabindex="-1" aria-labelledby="h-atlas-graph-db">
+            <article class="panel repo-panel" id="repo-geofence-guard" tabindex="-1" aria-labelledby="h-geofence-guard">
               <header class="rp-head">
                 <div class="rp-title">
-                  <h3 id="h-atlas-graph-db">atlas-graph-db</h3>
-                  <p class="tag"><svg aria-hidden="true" focusable="false"><use href="#s-data"/></svg>Data systems</p>
+                  <h3 id="h-geofence-guard">geofence-guard</h3>
+                  <p class="tag"><svg aria-hidden="true" focusable="false"><use href="#s-field"/></svg>Drones and embedded systems</p>
                 </div>
-                <p class="rp-count"><strong>686</strong> passing tests</p>
+                <p class="rp-count"><strong>96</strong> passing tests</p>
               </header>
-              <p>A graph database written from scratch in TypeScript, with a write-ahead log, crash recovery, atomic transactions and a Cypher-like query language (AQL).</p>
+              <p>A ROS 2 node between a setpoint source and the autopilot that forwards a move only when it can show the whole path stays inside the flight envelope.</p>
               <dl class="rp-data">
-                <dt>Language</dt><dd>TypeScript</dd>
-                <dt>Stack</dt><dd>Node.js, Fastify, Angular</dd>
-                <dt>Counted with</dt><dd><code>pnpm test</code> <span class="note">(468 engine and server tests plus 218 web app tests)</span></dd>
+                <dt>Language</dt><dd>C++</dd>
+                <dt>Stack</dt><dd>C++17, ROS 2 Jazzy, GoogleTest, PX4 SITL</dd>
+                <dt>Scope</dt><dd>The core and CLI build anywhere with CMake. The ROS 2 node and the PX4 SITL flights run in CI.</dd>
+                <dt>Counted with</dt><dd><code>make test</code> <span class="note">(87 GoogleTest cases plus 9 CLI tests; the 10 ROS 2 node tests run in CI and are not counted here)</span></dd>
               </dl>
-              <div class="rp-actions"><a class="btn btn-ink" href="/open-source/atlas-graph-db/">How it works<span class="vh">: atlas-graph-db</span></a> <a class="btn" href="https://github.com/ahmed-hashim-pro/atlas-graph-db">View on GitHub<span class="vh">: atlas-graph-db</span></a></div>
+              <div class="rp-actions"><a class="btn btn-ink" href="/open-source/geofence-guard/">How it works<span class="vh">: geofence-guard</span></a> <a class="btn" href="https://github.com/ahmed-hashim-pro/geofence-guard">View on GitHub<span class="vh">: geofence-guard</span></a></div>
             </article>
           </li>
 
-          <li class="repo repo--leg" data-side="right" data-n="591" style="--x:22%;--x-md:20%">
-            <a class="wp" href="#leg-ai">
-              <canvas aria-hidden="true"></canvas>
-              <span class="wp-label"><span class="wp-name">AI and agents</span><span class="wp-data">6 repos, 591 tests</span></span>
-              <span class="vh">, repos</span>
-            </a>
-            <article class="panel repo-panel leg-panel" id="leg-ai" tabindex="-1" aria-labelledby="h-leg-ai">
-              <header class="rp-head">
-                <div class="rp-title">
-                  <h3 id="h-leg-ai"><svg class="leg-sym" aria-hidden="true" focusable="false"><use href="#s-ai"/></svg>AI and agents</h3>
-                  <p class="leg-lead">Agents held to hard limits, and tools to check them.</p>
-                  <a class="leg-page" href="/open-source/ai-and-agents/">Open the group page<span aria-hidden="true"> →</span></a>
-                </div>
-                <p class="rp-count"><strong>591</strong> passing tests in six repos</p>
-              </header>
-              <ul class="leg-cards">
-                <li class="rc" id="repo-bench-mcp">
-                  <h4><a href="/open-source/bench-mcp/">bench-mcp</a></h4>
-                  <p class="rc-n"><strong>140</strong> tests</p>
-                  <p class="rc-tag">Lab instruments for agents, behind interlocks</p>
-                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/bench-mcp">GitHub<span class="vh">: bench-mcp</span></a></p>
-                </li>
-                <li class="rc" id="repo-agent-replay">
-                  <h4><a href="/open-source/agent-replay/">agent-replay</a></h4>
-                  <p class="rc-n"><strong>78</strong> tests</p>
-                  <p class="rc-tag">Replays an agent's tool calls on a new model</p>
-                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/agent-replay">GitHub<span class="vh">: agent-replay</span></a></p>
-                </li>
-                <li class="rc" id="repo-mcp-audit">
-                  <h4><a href="/open-source/mcp-audit/">mcp-audit</a></h4>
-                  <p class="rc-n"><strong>65</strong> tests</p>
-                  <p class="rc-tag">Audits MCP servers in a traced sandbox</p>
-                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/mcp-audit">GitHub<span class="vh">: mcp-audit</span></a></p>
-                </li>
-                <li class="rc" id="repo-rag-knowledge-agent">
-                  <h4><a href="/open-source/rag-knowledge-agent/">rag-knowledge-agent</a></h4>
-                  <p class="rc-n"><strong>109</strong> tests</p>
-                  <p class="rc-tag">Cited answers, or a refusal</p>
-                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/rag-knowledge-agent">GitHub<span class="vh">: rag-knowledge-agent</span></a></p>
-                </li>
-                <li class="rc" id="repo-llm-contract-router">
-                  <h4><a href="/open-source/llm-contract-router/">llm-contract-router</a></h4>
-                  <p class="rc-n"><strong>105</strong> tests</p>
-                  <p class="rc-tag">Schema-checked routing across LLM providers</p>
-                  <p class="rc-meta"><span>TypeScript</span> <a href="https://github.com/ahmed-hashim-pro/llm-contract-router">GitHub<span class="vh">: llm-contract-router</span></a></p>
-                </li>
-                <li class="rc" id="repo-local-network-mcp">
-                  <h4><a href="/open-source/local-network-mcp/">local-network-mcp</a></h4>
-                  <p class="rc-n"><strong>94</strong> tests</p>
-                  <p class="rc-tag">Network and SSH tools, denied until opted in</p>
-                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/local-network-mcp">GitHub<span class="vh">: local-network-mcp</span></a></p>
-                </li>
-              </ul>
-            </article>
-          </li>
-          <li class="repo repo--leg" data-side="left" data-n="202" style="--x:76%;--x-md:79%">
+          <li class="repo repo--leg" data-side="right" data-n="202" style="--x:22%;--x-md:20%">
             <a class="wp" href="#leg-data">
               <canvas aria-hidden="true"></canvas>
               <span class="wp-label"><span class="wp-name">Data and storage</span><span class="wp-data">6 repos, 202 tests</span></span>
@@ -220,7 +165,7 @@
               </ul>
             </article>
           </li>
-          <li class="repo repo--leg" data-side="right" data-n="499" style="--x:22%;--x-md:20%">
+          <li class="repo repo--leg" data-side="left" data-n="499" style="--x:76%;--x-md:79%">
             <a class="wp" href="#leg-reliability">
               <canvas aria-hidden="true"></canvas>
               <span class="wp-label"><span class="wp-name">Reliability in production</span><span class="wp-data">7 repos, 499 tests</span></span>
@@ -281,6 +226,67 @@
               </ul>
             </article>
           </li>
+          <li class="repo repo--leg" data-side="right" data-n="725" style="--x:22%;--x-md:20%">
+            <a class="wp" href="#leg-ai">
+              <canvas aria-hidden="true"></canvas>
+              <span class="wp-label"><span class="wp-name">AI and agents</span><span class="wp-data">7 repos, 725 tests</span></span>
+              <span class="vh">, repos</span>
+            </a>
+            <article class="panel repo-panel leg-panel" id="leg-ai" tabindex="-1" aria-labelledby="h-leg-ai">
+              <header class="rp-head">
+                <div class="rp-title">
+                  <h3 id="h-leg-ai"><svg class="leg-sym" aria-hidden="true" focusable="false"><use href="#s-ai"/></svg>AI and agents</h3>
+                  <p class="leg-lead">Agents held to hard limits, and tools to check them.</p>
+                  <a class="leg-page" href="/open-source/ai-and-agents/">Open the group page<span aria-hidden="true"> →</span></a>
+                </div>
+                <p class="rp-count"><strong>725</strong> passing tests in seven repos</p>
+              </header>
+              <ul class="leg-cards">
+                <li class="rc" id="repo-triage-graph">
+                  <h4><a href="/open-source/triage-graph/">triage-graph</a></h4>
+                  <p class="rc-n"><strong>134</strong> tests</p>
+                  <p class="rc-tag">Incident triage with a human approval gate</p>
+                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/triage-graph">GitHub<span class="vh">: triage-graph</span></a></p>
+                </li>
+                <li class="rc" id="repo-bench-mcp">
+                  <h4><a href="/open-source/bench-mcp/">bench-mcp</a></h4>
+                  <p class="rc-n"><strong>140</strong> tests</p>
+                  <p class="rc-tag">Lab instruments for agents, behind interlocks</p>
+                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/bench-mcp">GitHub<span class="vh">: bench-mcp</span></a></p>
+                </li>
+                <li class="rc" id="repo-agent-replay">
+                  <h4><a href="/open-source/agent-replay/">agent-replay</a></h4>
+                  <p class="rc-n"><strong>78</strong> tests</p>
+                  <p class="rc-tag">Replays an agent's tool calls on a new model</p>
+                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/agent-replay">GitHub<span class="vh">: agent-replay</span></a></p>
+                </li>
+                <li class="rc" id="repo-mcp-audit">
+                  <h4><a href="/open-source/mcp-audit/">mcp-audit</a></h4>
+                  <p class="rc-n"><strong>65</strong> tests</p>
+                  <p class="rc-tag">Audits MCP servers in a traced sandbox</p>
+                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/mcp-audit">GitHub<span class="vh">: mcp-audit</span></a></p>
+                </li>
+                <li class="rc" id="repo-rag-knowledge-agent">
+                  <h4><a href="/open-source/rag-knowledge-agent/">rag-knowledge-agent</a></h4>
+                  <p class="rc-n"><strong>109</strong> tests</p>
+                  <p class="rc-tag">Cited answers, or a refusal</p>
+                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/rag-knowledge-agent">GitHub<span class="vh">: rag-knowledge-agent</span></a></p>
+                </li>
+                <li class="rc" id="repo-llm-contract-router">
+                  <h4><a href="/open-source/llm-contract-router/">llm-contract-router</a></h4>
+                  <p class="rc-n"><strong>105</strong> tests</p>
+                  <p class="rc-tag">Schema-checked routing across LLM providers</p>
+                  <p class="rc-meta"><span>TypeScript</span> <a href="https://github.com/ahmed-hashim-pro/llm-contract-router">GitHub<span class="vh">: llm-contract-router</span></a></p>
+                </li>
+                <li class="rc" id="repo-local-network-mcp">
+                  <h4><a href="/open-source/local-network-mcp/">local-network-mcp</a></h4>
+                  <p class="rc-n"><strong>94</strong> tests</p>
+                  <p class="rc-tag">Network and SSH tools, denied until opted in</p>
+                  <p class="rc-meta"><span>Python</span> <a href="https://github.com/ahmed-hashim-pro/local-network-mcp">GitHub<span class="vh">: local-network-mcp</span></a></p>
+                </li>
+              </ul>
+            </article>
+          </li>
           <li class="repo repo--leg" data-side="left" data-n="523" style="--x:76%;--x-md:79%">
             <a class="wp" href="#leg-gates">
               <canvas aria-hidden="true"></canvas>
@@ -324,10 +330,10 @@
               </ul>
             </article>
           </li>
-          <li class="repo repo--leg" data-side="right" data-n="518" style="--x:22%;--x-md:20%">
+          <li class="repo repo--leg" data-side="right" data-n="422" style="--x:22%;--x-md:20%">
             <a class="wp" href="#leg-field">
               <canvas aria-hidden="true"></canvas>
-              <span class="wp-label"><span class="wp-name">Drones and field work</span><span class="wp-data">6 repos, 518 tests</span></span>
+              <span class="wp-label"><span class="wp-name">Drones and field work</span><span class="wp-data">5 repos, 422 tests</span></span>
               <span class="vh">, repos</span>
             </a>
             <article class="panel repo-panel leg-panel" id="leg-field" tabindex="-1" aria-labelledby="h-leg-field">
@@ -337,15 +343,9 @@
                   <p class="leg-lead">Flight safety, firmware and geology, tested in simulators and on emulators.</p>
                   <a class="leg-page" href="/open-source/drones-and-field-work/">Open the group page<span aria-hidden="true"> →</span></a>
                 </div>
-                <p class="rp-count"><strong>518</strong> passing tests in six repos</p>
+                <p class="rp-count"><strong>422</strong> passing tests in five repos</p>
               </header>
               <ul class="leg-cards">
-                <li class="rc" id="repo-geofence-guard">
-                  <h4><a href="/open-source/geofence-guard/">geofence-guard</a></h4>
-                  <p class="rc-n"><strong>96</strong> tests</p>
-                  <p class="rc-tag">Forwards only setpoints proven inside the envelope</p>
-                  <p class="rc-meta"><span>C++</span> <a href="https://github.com/ahmed-hashim-pro/geofence-guard">GitHub<span class="vh">: geofence-guard</span></a></p>
-                </li>
                 <li class="rc" id="repo-terrain-follow">
                   <h4><a href="/open-source/terrain-follow/">terrain-follow</a></h4>
                   <p class="rc-n"><strong>237</strong> tests</p>

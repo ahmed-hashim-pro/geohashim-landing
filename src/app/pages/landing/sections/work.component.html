@@ -4,7 +4,7 @@
         <div class="panel legend">
           <header class="lg-head">
             <h2 id="work-title">What I work on</h2>
-            <p>Five areas, and the work that shows each one.</p>
+            <p>Six areas, and the work that shows each one.</p>
           </header>
           <ul class="areas">
             <li class="area">
@@ -49,12 +49,20 @@
               <h3><svg aria-hidden="true" focusable="false"><use href="#s-ai"/></svg>AI systems</h3>
               <ul class="ev">
                 <li>Agent tooling with human approval (<a href="https://github.com/ahmed-hashim-pro/triage-graph">triage-graph</a>, <a href="https://github.com/ahmed-hashim-pro/sqlguard-mcp">sqlguard-mcp</a>).</li>
-                <li>Hard limits on what an agent or planner may command: lab instruments (<a href="https://github.com/ahmed-hashim-pro/bench-mcp">bench-mcp</a>) and aircraft setpoints (<a href="https://github.com/ahmed-hashim-pro/geofence-guard">geofence-guard</a>).</li>
+                <li>Hard limits on what an agent may command on lab instruments (<a href="https://github.com/ahmed-hashim-pro/bench-mcp">bench-mcp</a>).</li>
                 <li>Agents checked before and after a model change: tool-call replay (<a href="https://github.com/ahmed-hashim-pro/agent-replay">agent-replay</a>) and MCP server audits in a sandbox (<a href="https://github.com/ahmed-hashim-pro/mcp-audit">mcp-audit</a>).</li>
-                <li>Flight and firmware safety: terrain clearance for drone missions (<a href="https://github.com/ahmed-hashim-pro/terrain-follow">terrain-follow</a>), autopilot parameter checks (<a href="https://github.com/ahmed-hashim-pro/paramguard">paramguard</a>) and firmware updates that survive power loss (<a href="https://github.com/ahmed-hashim-pro/ota-safe">ota-safe</a>).</li>
                 <li>Retrieval with citations that refuses without evidence (<a href="https://github.com/ahmed-hashim-pro/rag-knowledge-agent">rag-knowledge-agent</a>).</li>
                 <li>Routing across model providers with schema checks (<a href="https://github.com/ahmed-hashim-pro/llm-contract-router">llm-contract-router</a>).</li>
                 <li>An AI publishing pipeline across 10 providers (<a href="https://feed.geohashim.com">My Stream</a>).</li>
+              </ul>
+            </li>
+            <li class="area">
+              <h3><svg aria-hidden="true" focusable="false"><use href="#s-field"/></svg>Drones and embedded systems</h3>
+              <ul class="ev">
+                <li>Software architect at a drone-operations company.</li>
+                <li><a href="https://github.com/ahmed-hashim-pro/geofence-guard">geofence-guard</a>, a ROS 2 node in C++ that forwards an aircraft setpoint only when the path to it stays inside the flight envelope, flown in PX4 SITL.</li>
+                <li>Firmware updates for microcontrollers that survive a power cut at every flash operation, in <code>no_std</code> Rust (<a href="https://github.com/ahmed-hashim-pro/ota-safe">ota-safe</a>).</li>
+                <li>Terrain clearance proofs for drone missions (<a href="https://github.com/ahmed-hashim-pro/terrain-follow">terrain-follow</a>) and CI checks for autopilot parameters (<a href="https://github.com/ahmed-hashim-pro/paramguard">paramguard</a>).</li>
               </ul>
             </li>
           </ul>

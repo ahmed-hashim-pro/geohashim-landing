@@ -1,205 +1,5 @@
 [
  {
-  "key": "ai",
-  "slug": "ai-and-agents",
-  "name": "AI and agents",
-  "symbol": "s-ai",
-  "lead": "Agents held to hard limits, and tools to check them.",
-  "intro": "Eight repos where an AI agent or model is held to a hard limit: writes and destructive actions wait for a person, answers need evidence, lab instruments stay inside signed-off limits, and model output must match a schema. Two of them check agents themselves, by replaying their tool calls and by auditing MCP servers.",
-  "repos": [
-   {
-    "slug": "triage-graph",
-    "featured": true,
-    "tag": "Incident triage with a human approval gate",
-    "tests": 134,
-    "facts": [
-     [
-      "Language",
-      "Python"
-     ],
-     [
-      "Stack",
-      "LangGraph, CrewAI, Pydantic"
-     ],
-     [
-      "Scope",
-      "Runs on fixture data."
-     ],
-     [
-      "Counted with",
-      "<code>uv run pytest</code> <span class=\"note\">(134 passed, 1 skipped)</span>"
-     ]
-    ],
-    "landing": {
-     "side": "left",
-     "x": "--x:76%;--x-md:79%",
-     "ring": "Approval gate",
-     "tag": [
-      "s-ai",
-      "AI systems"
-     ]
-    }
-   },
-   {
-    "slug": "sqlguard-mcp",
-    "featured": true,
-    "tag": "SQL for agents; every write waits for a person",
-    "tests": 139,
-    "facts": [
-     [
-      "Language",
-      "Go"
-     ],
-     [
-      "Stack",
-      "MCP Go SDK, SQLite, Helm"
-     ],
-     [
-      "Approval",
-      "A human runs <code>sqlguard approve &lt;token&gt;</code> out of band. Each approval is single-use and bound to the exact statement. SQLite only."
-     ],
-     [
-      "Counted with",
-      "<code>go test -race -count=1 -json ./...</code> <span class=\"note\">(65 tests plus 74 subtests)</span>"
-     ]
-    ],
-    "landing": {
-     "side": "right",
-     "x": "--x:24%;--x-md:21%",
-     "ring": "Writes need approval",
-     "tag": [
-      "s-ai",
-      "AI systems"
-     ]
-    }
-   },
-   {
-    "slug": "bench-mcp",
-    "featured": false,
-    "tag": "Lab instruments for agents, behind interlocks",
-    "tests": 140,
-    "facts": [
-     [
-      "Language",
-      "Python"
-     ],
-     [
-      "Stack",
-      "MCP Python SDK, SCPI over TCP, Hypothesis"
-     ],
-     [
-      "Counted with",
-      "<code>pytest -q</code>"
-     ]
-    ]
-   },
-   {
-    "slug": "agent-replay",
-    "featured": false,
-    "tag": "Replays an agent's tool calls on a new model",
-    "tests": 78,
-    "facts": [
-     [
-      "Language",
-      "Python"
-     ],
-     [
-      "Stack",
-      "Python standard library only (optional Anthropic and MCP SDKs), pytest, Hypothesis"
-     ],
-     [
-      "Counted with",
-      "<code>pytest -q</code> <span class=\"note\">(with the optional Anthropic and MCP SDKs installed, as in CI)</span>"
-     ]
-    ]
-   },
-   {
-    "slug": "mcp-audit",
-    "featured": false,
-    "tag": "Audits MCP servers in a traced sandbox",
-    "tests": 65,
-    "facts": [
-     [
-      "Language",
-      "Python"
-     ],
-     [
-      "Stack",
-      "Official MCP Python SDK, Docker, strace"
-     ],
-     [
-      "Counted with",
-      "<code>make images &amp;&amp; pytest -q</code> <span class=\"note\">(4 of them need the Docker sandbox images, as in CI&#x27;s sandbox job)</span>"
-     ]
-    ]
-   },
-   {
-    "slug": "rag-knowledge-agent",
-    "featured": false,
-    "tag": "Cited answers, or a refusal",
-    "tests": 109,
-    "facts": [
-     [
-      "Language",
-      "Python"
-     ],
-     [
-      "Stack",
-      "Claude, ChromaDB, Pydantic"
-     ],
-     [
-      "Counted with",
-      "<code>pytest</code>"
-     ]
-    ]
-   },
-   {
-    "slug": "llm-contract-router",
-    "featured": false,
-    "tag": "Schema-checked routing across LLM providers",
-    "tests": 105,
-    "facts": [
-     [
-      "Language",
-      "TypeScript"
-     ],
-     [
-      "Stack",
-      "Node.js, Anthropic, OpenAI, zero runtime deps"
-     ],
-     [
-      "Counted with",
-      "<code>npm run check</code>"
-     ]
-    ]
-   },
-   {
-    "slug": "local-network-mcp",
-    "featured": false,
-    "tag": "Network and SSH tools, denied until opted in",
-    "tests": 94,
-    "facts": [
-     [
-      "Language",
-      "Python"
-     ],
-     [
-      "Stack",
-      "MCP, Paramiko, psutil"
-     ],
-     [
-      "Gated",
-      "4 of its 18 tools: shell, SSH connect and execute, and process kill."
-     ],
-     [
-      "Counted with",
-      "<code>pytest</code>"
-     ]
-    ]
-   }
-  ]
- },
- {
   "key": "data",
   "slug": "data-and-storage",
   "name": "Data and storage",
@@ -509,6 +309,197 @@
   ]
  },
  {
+  "key": "ai",
+  "slug": "ai-and-agents",
+  "name": "AI and agents",
+  "symbol": "s-ai",
+  "lead": "Agents held to hard limits, and tools to check them.",
+  "intro": "Eight repos where an AI agent or model is held to a hard limit: writes and destructive actions wait for a person, answers need evidence, lab instruments stay inside signed-off limits, and model output must match a schema. Two of them check agents themselves, by replaying their tool calls and by auditing MCP servers.",
+  "repos": [
+   {
+    "slug": "triage-graph",
+    "featured": false,
+    "tag": "Incident triage with a human approval gate",
+    "tests": 134,
+    "facts": [
+     [
+      "Language",
+      "Python"
+     ],
+     [
+      "Stack",
+      "LangGraph, CrewAI, Pydantic"
+     ],
+     [
+      "Scope",
+      "Runs on fixture data."
+     ],
+     [
+      "Counted with",
+      "<code>uv run pytest</code> <span class=\"note\">(134 passed, 1 skipped)</span>"
+     ]
+    ]
+   },
+   {
+    "slug": "sqlguard-mcp",
+    "featured": true,
+    "tag": "SQL for agents; every write waits for a person",
+    "tests": 139,
+    "facts": [
+     [
+      "Language",
+      "Go"
+     ],
+     [
+      "Stack",
+      "MCP Go SDK, SQLite, Helm"
+     ],
+     [
+      "Approval",
+      "A human runs <code>sqlguard approve &lt;token&gt;</code> out of band. Each approval is single-use and bound to the exact statement. SQLite only."
+     ],
+     [
+      "Counted with",
+      "<code>go test -race -count=1 -json ./...</code> <span class=\"note\">(65 tests plus 74 subtests)</span>"
+     ]
+    ],
+    "landing": {
+     "side": "right",
+     "x": "--x:24%;--x-md:21%",
+     "ring": "Writes need approval",
+     "tag": [
+      "s-ai",
+      "AI systems"
+     ]
+    }
+   },
+   {
+    "slug": "bench-mcp",
+    "featured": false,
+    "tag": "Lab instruments for agents, behind interlocks",
+    "tests": 140,
+    "facts": [
+     [
+      "Language",
+      "Python"
+     ],
+     [
+      "Stack",
+      "MCP Python SDK, SCPI over TCP, Hypothesis"
+     ],
+     [
+      "Counted with",
+      "<code>pytest -q</code>"
+     ]
+    ]
+   },
+   {
+    "slug": "agent-replay",
+    "featured": false,
+    "tag": "Replays an agent's tool calls on a new model",
+    "tests": 78,
+    "facts": [
+     [
+      "Language",
+      "Python"
+     ],
+     [
+      "Stack",
+      "Python standard library only (optional Anthropic and MCP SDKs), pytest, Hypothesis"
+     ],
+     [
+      "Counted with",
+      "<code>pytest -q</code> <span class=\"note\">(with the optional Anthropic and MCP SDKs installed, as in CI)</span>"
+     ]
+    ]
+   },
+   {
+    "slug": "mcp-audit",
+    "featured": false,
+    "tag": "Audits MCP servers in a traced sandbox",
+    "tests": 65,
+    "facts": [
+     [
+      "Language",
+      "Python"
+     ],
+     [
+      "Stack",
+      "Official MCP Python SDK, Docker, strace"
+     ],
+     [
+      "Counted with",
+      "<code>make images &amp;&amp; pytest -q</code> <span class=\"note\">(4 of them need the Docker sandbox images, as in CI&#x27;s sandbox job)</span>"
+     ]
+    ]
+   },
+   {
+    "slug": "rag-knowledge-agent",
+    "featured": false,
+    "tag": "Cited answers, or a refusal",
+    "tests": 109,
+    "facts": [
+     [
+      "Language",
+      "Python"
+     ],
+     [
+      "Stack",
+      "Claude, ChromaDB, Pydantic"
+     ],
+     [
+      "Counted with",
+      "<code>pytest</code>"
+     ]
+    ]
+   },
+   {
+    "slug": "llm-contract-router",
+    "featured": false,
+    "tag": "Schema-checked routing across LLM providers",
+    "tests": 105,
+    "facts": [
+     [
+      "Language",
+      "TypeScript"
+     ],
+     [
+      "Stack",
+      "Node.js, Anthropic, OpenAI, zero runtime deps"
+     ],
+     [
+      "Counted with",
+      "<code>npm run check</code>"
+     ]
+    ]
+   },
+   {
+    "slug": "local-network-mcp",
+    "featured": false,
+    "tag": "Network and SSH tools, denied until opted in",
+    "tests": 94,
+    "facts": [
+     [
+      "Language",
+      "Python"
+     ],
+     [
+      "Stack",
+      "MCP, Paramiko, psutil"
+     ],
+     [
+      "Gated",
+      "4 of its 18 tools: shell, SSH connect and execute, and process kill."
+     ],
+     [
+      "Counted with",
+      "<code>pytest</code>"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "key": "gates",
   "slug": "change-gates-and-tooling",
   "name": "Change gates and tooling",
@@ -608,7 +599,7 @@
   "repos": [
    {
     "slug": "geofence-guard",
-    "featured": false,
+    "featured": true,
     "tag": "Forwards only setpoints proven inside the envelope",
     "tests": 96,
     "facts": [
@@ -628,7 +619,16 @@
       "Counted with",
       "<code>make test</code> <span class=\"note\">(87 GoogleTest cases plus 9 CLI tests; the 10 ROS 2 node tests run in CI and are not counted here)</span>"
      ]
-    ]
+    ],
+    "landing": {
+     "side": "left",
+     "x": "--x:76%;--x-md:79%",
+     "ring": "Path inside the fence",
+     "tag": [
+      "s-field",
+      "Drones and embedded systems"
+     ]
+    }
    },
    {
     "slug": "terrain-follow",

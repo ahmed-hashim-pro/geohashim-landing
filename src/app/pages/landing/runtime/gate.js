@@ -76,11 +76,10 @@ export function initGate() {
       held: 'Held: it answers only if retrieved evidence clears its confidence floor.',
       declined: 'Refused locally. No passage cleared the 0.35 similarity floor, so no model call was made.'
     },
-    incident: {
-      chip: { held: 'Held', crossed: 'Approved', refused: 'Rejected' },
-      held: 'Held: the remediation waits for a human to approve, edit or reject it.',
-      crossed: 'Executed scale_up on checkout-api (dry run).',
-      refused: 'Rejected. Nothing ran.'
+    setpoint: {
+      chip: { held: 'Held', declined: 'Refused' },
+      held: 'Held: a setpoint is forwarded only if the whole path to it stays inside the flight envelope.',
+      declined: 'Refused: path_leaves_fence. Both ends are inside the fence, but the straight line between them cuts across the missing corner of the L-shaped field.'
     }
   };
   const hl0 = $('.hl');

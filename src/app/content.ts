@@ -53,14 +53,14 @@ export const SITE: SiteContent = {
   seo: {
     defaultTitle: 'Ahmed Hashim · Software architect: cloud, web and mobile, data and AI systems',
     defaultDescription:
-      'Ahmed Hashim, software architect with 11 years across TypeScript/Node.js, Python, Go and AWS. Cloud and release infrastructure, web and mobile products, data systems and AI agent tooling, with open-source repositories and shipped products.',
+      'Ahmed Hashim, software architect with 11 years across TypeScript/Node.js, Python, Go and AWS. Cloud and release infrastructure, web and mobile products, data systems, drone and embedded software, and AI agent tooling, with open-source repositories and shipped products.',
     ogImage: '/og-image.png',
     routes: {
       '/': {
         title: 'Ahmed Hashim · Software architect: cloud, web and mobile, data and AI systems',
         ogTitle: 'Ahmed Hashim, software architect: cloud, web and mobile, data and AI systems',
         description:
-          'Ahmed Hashim, software architect with 11 years across TypeScript/Node.js, Python, Go and AWS. Cloud and release infrastructure, web and mobile products, data systems and AI agent tooling, with open-source repositories and shipped products.',
+          'Ahmed Hashim, software architect with 11 years across TypeScript/Node.js, Python, Go and AWS. Cloud and release infrastructure, web and mobile products, data systems, drone and embedded software, and AI agent tooling, with open-source repositories and shipped products.',
       },
       '/privacy': {
         title: 'Privacy policy · Ahmed Hashim',
