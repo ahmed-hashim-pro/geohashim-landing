@@ -14,7 +14,7 @@
               {{TOUR_BUTTON}}
               <a class="btn" href="https://play.google.com/store/apps/details?id=com.medoapps.www.onlinequran">Get it on Google Play</a>
             </div>
-            <p class="tour-hint" id="tour-hint">Plays the five stages below in order, about @@TOUR_SECONDS@@ seconds. Scroll or press Esc to stop.</p>
+            <p class="tour-hint" id="tour-hint">Plays the six stages below in order, about @@TOUR_SECONDS@@ seconds. Scroll or press Esc to stop.</p>
             <dl class="facts">
               <dt>Package</dt><dd><code>com.medoapps.www.onlinequran</code></dd>
               <dt>On Google Play since</dt><dd>July 2018</dd>
@@ -69,6 +69,7 @@
             <ol>
               <li><a class="sign-link" href="#s-keep"><b>4</b> Stream or keep</a></li>
               <li><a class="sign-link" href="#s-mushaf"><b>5</b> Mushaf</a></li>
+              <li><a class="sign-link" href="#s-tajweed"><b>6</b> Tajweed check</a></li>
             </ol>
           </div>
         </nav>
@@ -259,6 +260,35 @@
               <li data-k="read"><b>Reader opens</b><span>All 604 pages on the phone, no network needed after this</span><em>Open</em></li>
             </ol>
             <figcaption class="demo-note">Page counts, hosts and the per-page flag come from the published code. The prompt title is the app's string; its message and the download size are not shown. Saying No falls back to the Classic Madani print, which can fetch single pages (<code>MadinaColoredPageProvider.kt:51-54</code>).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" data-stage id="s-tajweed" aria-labelledby="h-tajweed">
+      <div class="wrap grid st-grid st-wide">
+        <div class="st-head panel" style="padding:24px 26px 26px">
+          <h2 id="h-tajweed"><span class="num" data-mark="6">6</span>Recite, and hear what slipped</h2>
+          <p>In the mushaf reader the app listens while you recite, follows you page to page, and checks the tajweed. The check runs on the phone. A reader who turns on "Use the bigger model online" also sends each breath to a bigger model on the developer's own GPU machines, and the phone still makes the final call.</p>
+          <ul class="st-points">
+            <li>On the phone: HisnLabs Tajweed v2, a Whisper encoder that writes the Quran phonetic script, run through ONNX Runtime from an on-demand module (<code>OrtTajweedModel.kt</code>).</li>
+            <li>On the server: obadx/muaalem-model-v3_2, a 600M-parameter speech model (MIT licence, built on w2v-BERT 2.0). Its top encoder layers are fine-tuned on recitations with planted slips; the rest stays frozen.</li>
+            <li>Each breath is heard three times: as it was said, 4% faster and 4% slower. All three transcripts go back to the phone, which compares them with the ayah.</li>
+            <li>An edge Worker checks that the request comes from the real app, then asks the primary GPU machine and falls back to a standby one. If both are busy, the phone checks alone.</li>
+            <li>Off by default (<code>VoiceFollowSettings.kt:78</code>). Nothing heard is stored and no reader's address is logged. A remote switch can turn the server path off for everyone (<code>Switches.kt:52</code>).</li>
+          </ul>
+        </div>
+        <div class="st-demo">
+          <figure class="panel demo" id="d-tajweed" style="margin:0">
+            <div class="demo-head"><p class="demo-title">One breath, two ways</p></div>
+            <ol class="tj-flow">
+              <li><b>Phone</b><span>Records one breath, 16 kHz mono</span><em>always</em></li>
+              <li><b>On-device model</b><span>Tajweed v2, ONNX Runtime</span><em>always</em></li>
+              <li class="opt"><b>Edge Worker</b><span>Is this the real app? Which machine is free?</span><em>opt-in</em></li>
+              <li class="opt"><b>GPU machine</b><span>600M model, fine-tuned; hears it 3 times</span><em>primary, then standby</em></li>
+              <li><b>Phone judges</b><span>Compares what was heard with the ayah; marks the slips</span><em>always</em></li>
+            </ol>
+            <figcaption class="demo-note">The steps follow the app and server code. Drawn, not captured.</figcaption>
           </figure>
         </div>
       </div>

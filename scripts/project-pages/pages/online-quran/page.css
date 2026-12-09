@@ -215,3 +215,10 @@
 .oq-mem-card h3 { font-size: 1.375rem; line-height: 1.1; }
 .oq-mem-card p { font-size: var(--fs-sm); }
 @media (max-width: 999px) { .oq-place { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stage 6: a drawn flow, no replayable demo */
+.tj-flow{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:8px}
+.tj-flow li{display:grid;grid-template-columns:9.5em 1fr auto;gap:10px;align-items:baseline;padding:10px 12px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:6px}
+.tj-flow li.opt{border-style:dashed}
+.tj-flow b{font-weight:600}.tj-flow span{opacity:.8}.tj-flow em{font-style:normal;font-size:.8em;opacity:.7;text-align:end}
+@media (max-width:560px){.tj-flow li{grid-template-columns:1fr auto}.tj-flow span{grid-column:1/-1;order:3}}
