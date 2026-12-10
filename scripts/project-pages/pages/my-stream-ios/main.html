@@ -1,0 +1,275 @@
+  <div class="ground" id="ground">
+    {{HOLD_MARK}}
+
+    <section class="p-hero" aria-labelledby="p-title">
+      <div class="wrap">
+        {{CRUMBS}}
+        <h1 class="p-title" id="p-title"><bdi>My Stream – Quran &amp; Athan</bdi></h1>
+        <div class="grid p-row">
+          <div class="p-intro">
+            <p class="lede">The iPhone app for reading and hearing the Quran, with reciters, radio and athan alerts. It is one Ionic Angular app, with native Swift only where iOS needs it.</p>
+            <p>The line between the two is a set of ports: every device feature is a TypeScript interface with one iPhone adapter, so screens never call Capacitor. Everything below follows the code of version 1.0.1, stage by stage, with real runs of the app's own TypeScript where a phone is not needed.</p>
+            <p class="ios-credit">The Mushaf reader is adapted from the open-source quran-ios project (Apache-2.0). The ports, the athan scheduling, the Android parity tables and the widgets are this app's own code.</p>
+            <div class="ctas">
+              {{TOUR_BUTTON}}
+              <a class="btn" href="https://apps.apple.com/app/id6832316549">Get it on the App Store</a>
+            </div>
+            <p class="tour-hint" id="tour-hint">Plays the five stages below in order, about @@TOUR_SECONDS@@ seconds. Scroll or press Esc to stop.</p>
+            <dl class="facts">
+              <dt>App Store name</dt><dd><bdi>My Stream – Quran &amp; Athan</bdi></dd>
+              <dt>Price</dt><dd>Free with ads, and an optional monthly Supporter subscription</dd>
+              <dt>Version</dt><dd>1.0.1</dd>
+              <dt>Runs on</dt><dd>iOS 15 and later. Widgets need iOS 17, and athan alarms need iOS 26</dd>
+              <dt>Languages</dt><dd>English and Arabic</dd>
+              <dt>Built with</dt><dd>Ionic 9, Angular 22 and Capacitor 8, plus Swift packages</dd>
+              <dt>Own Swift plugins</dt><dd>13, beside 6 official Capacitor plugins</dd>
+              <dt>Mushaf reader</dt><dd>A fork of quran-ios, as a Capacitor plugin</dd>
+            </dl>
+          </div>
+          <div class="term-wrap">
+            <figure class="g-panel demo ios-hero" id="d-hero">
+              <div class="demo-head">
+                <div class="seg" role="group" aria-label="Pick a tap">
+                  <button type="button" data-chain="0" aria-pressed="true">Open the Mushaf</button>
+                  <button type="button" data-chain="1" aria-pressed="false">Schedule the athan</button>
+                  <button type="button" data-chain="2" aria-pressed="false">Save a setting</button>
+                </div>
+                {{REPLAY}}
+              </div>
+              <ol class="ios-chain" id="ios-chain" aria-live="polite"></ol>
+              <figcaption class="demo-note">Drawn, not captured: three calls followed through the source, each step a real file and line at the 1.0.1 commit. The layers are the same in all three: a service or screen, a port, an adapter, a plugin, then Swift or the system.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <nav class="signs" aria-label="How the app is put together">
+          <div class="sign-group">
+            <p>TypeScript, in the web view</p>
+            <ol>
+              <li><a class="sign-link" href="#s-ports"><b>1</b> Ports</a></li>
+              <li><a class="sign-link" href="#s-parity"><b>2</b> Like Android</a></li>
+            </ol>
+          </div>
+          <div class="sign-hold" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="sign-group air-signs">
+            <p>Past the line: Swift and iOS</p>
+            <ol>
+              <li><a class="sign-link" href="#s-athan"><b>3</b> Athan</a></li>
+              <li><a class="sign-link" href="#s-mushaf"><b>4</b> Mushaf</a></li>
+              <li><a class="sign-link" href="#s-extras"><b>5</b> Lock screen, car, widgets</a></li>
+            </ol>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="stage" data-stage id="s-ports" aria-labelledby="h-ports">
+      <div class="wrap grid st-grid st-wide">
+        <div class="st-head">
+          <h2 id="h-ports"><span class="num" data-mark="1">1</span>Screens ask for a port, never for Capacitor</h2>
+          <p>Each device feature is a TypeScript interface, a port, bound to one iPhone adapter in a single function. Screens and services inject the port. Only the adapters know about Capacitor, so a different platform would swap that one function.</p>
+          <ul class="st-points">
+            <li>19 ports are bound in <code>provideDevice()</code> (<code>provide-device.ts:22-43</code>). Its comment says a desktop build would call a different function with web adapters (<code>:18-21</code>).</li>
+            <li>6 adapters sit on official Capacitor plugins (storage, location, notifications, haptics, app info, HTTP; <code>capacitor-adapters.ts:14-110</code>). The other 13 sit on the app's own Swift plugins, each with a web stub for the browser.</li>
+            <li>Specs bind fakes in the same places, which is how stages 2 and 3 run here without a phone (<code>athan-scheduler.service.spec.ts:19-58</code>).</li>
+          </ul>
+          <p class="why">A scan of <code>src</code> finds 17 files that import <code>@capacitor</code> or call <code>registerPlugin</code>, all in <code>src/app/core/device</code>. 67 files outside it import the ports instead.</p>
+        </div>
+        <div class="st-demo">
+          <figure class="g-panel demo" id="d-ports" style="margin:0">
+            <div class="demo-head">
+              <p class="demo-title">The 19 ports, and what answers each one</p>
+              <div class="seg" role="group" aria-label="Filter ports">
+                <button type="button" data-f="all" aria-pressed="true">All 19</button>
+                <button type="button" data-f="0" aria-pressed="false">Official plugin 6</button>
+                <button type="button" data-f="1" aria-pressed="false">Own Swift plugin 13</button>
+              </div>
+            </div>
+            <div class="ios-ports" id="ios-ports"></div>
+            <div class="ios-scan"><b>17 of 171</b> source files mention Capacitor<span>, all inside <code>core/device</code></span></div>
+            <div class="ios-pick" id="ios-pick" aria-live="polite"></div>
+            <figcaption class="demo-note">Captured: the port table is read from <code>provide-device.ts</code> and the adapter files, and the scan is a <code>grep</code> over <code>src</code>, both at the 1.0.1 commit. Pick a row to see its chain.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" data-stage id="s-parity" aria-labelledby="h-parity">
+      <div class="wrap grid st-grid st-wide">
+        <div class="st-head">
+          <h2 id="h-parity"><span class="num" data-mark="2">2</span>The same answers as the Android app</h2>
+          <p>The Android app is the reference. The iPhone app copies its settings keys, defaults and lookup tables, so both give the same answer to the same question, and it keeps a checked list of what Android has and where each item went.</p>
+          <ul class="st-points">
+            <li>The athan settings use Android's key names and defaults: 14 keys, including <code>calculation_method</code>, <code>mode_&lt;n&gt;</code> and <code>pre_reminder_minutes</code> (<code>prayer-settings.service.ts:8-23</code>, against <code>PrayerSettings.java</code>).</li>
+            <li>Automatic calculation method uses Android's country table and six coordinate boxes, copied into <code>prayer-defaults.ts:9-39</code> from <code>PrayerLocaleDefaults.java</code>.</li>
+            <li>A backup is Android's file, <code>quran_android.backup</code>, with bookmarks, tags and recent pages (<code>backup.service.ts:15-35</code>). It restores by adding, never removing (<code>:112</code>). Settings are not in it.</li>
+            <li>The parity audit lists 588 Android items in <code>android-inventory.json</code>. <code>check-parity.js</code> fails if one has no iOS outcome, if a dropped or reduced one has no sign-off entry, or if one was never audited one by one (<code>:10</code>, <code>:17</code>). CI runs it (<code>ux-checks.yml</code>).</li>
+          </ul>
+        </div>
+        <div class="st-demo">
+          <figure class="g-panel demo" id="d-parity" style="margin:0">
+            <div class="demo-head">
+              <p class="demo-title">Automatic method: iPhone code against Android code</p>
+              {{REPLAY}}
+            </div>
+            <div class="ios-par">
+              <div class="ios-par-pick">
+                <div class="seg" role="group" aria-label="Country" id="ios-cc"></div>
+                <p class="ios-par-in"><span class="tag-ill">Illustrative input</span> a handful of country codes. Every code in both tables is compared.</p>
+                <div class="ios-two" id="ios-two" aria-live="polite"></div>
+              </div>
+              <div class="ios-par-map">
+                <canvas id="ios-map" width="179" height="89" role="img" aria-label="World map of the automatic calculation method by latitude and longitude, drawn from running the code"></canvas>
+                <div class="ios-key" id="ios-key"></div>
+                <p class="ios-axes">Latitude 88 to -88 down the map, longitude -178 to 178 across, a point every 2 degrees.</p>
+              </div>
+            </div>
+            <dl class="ios-counts ios-sum">
+              <div><dt>Country codes compared</dt><dd id="ios-n-cc">0</dd></div>
+              <div><dt>Map points compared</dt><dd id="ios-n-pt">0</dd></div>
+              <div><dt>Differences</dt><dd id="ios-n-diff">0</dd></div>
+            </dl>
+            <h3 class="ios-sub">The audit, by outcome</h3>
+            <div class="bars ios-audit" id="ios-audit"></div>
+            <figcaption class="demo-note">Captured: Android's <code>PrayerLocaleDefaults.java</code> compiled and run with Java, and the app's <code>prayer-defaults.ts</code> run with Node (its one type import removed), over 49 country codes and a 2 degree grid. The audit counts are the output of <code>node scripts/check-parity.js</code>. Outcomes are what the audit maps each item to, not a count of identical features.</figcaption>
+            <details class="data">
+              <summary>All 49 country codes, both sides</summary>
+              <table id="ios-cc-table"><thead><tr><th>Code</th><th>iPhone code</th><th>Android code</th></tr></thead><tbody></tbody></table>
+            </details>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap edge-label" id="edge-label">
+      <p><span>Past the ports</span>Above this line is TypeScript that runs in the web view. Below it is Swift and iOS itself: alarms, the native reader, the lock screen, CarPlay and widgets.</p>
+    </div>
+    {{RUNWAY_EDGE}}
+  </div>
+
+  <div class="air">
+    <section class="stage" data-stage id="s-athan" aria-labelledby="h-athan">
+      <div class="wrap grid st-grid st-wide">
+        <div class="st-head panel" style="padding:24px 26px 26px">
+          <h2 id="h-athan"><span class="num" data-mark="3">3</span>Set the athan ahead, inside 64 alerts</h2>
+          <p>iOS cannot wake an app at prayer time, so the app sets alerts ahead of time and warns you before they run out. iOS keeps at most 64 pending notifications per app. On iOS 26 and later the athan is an alarm instead, and alarms reach much further.</p>
+          <ul class="st-points">
+            <li>The scheduler fills 63 slots soonest first and keeps the last one for a warning a day before the final alert, asking you to open the app (<code>athan-scheduler.service.ts:16</code>, <code>:134-139</code>, <code>:225-231</code>).</li>
+            <li>Each daily reminder holds one slot for good. Moments get only what is left after at least 35 athan alerts, seven days of five prayers (<code>:25</code>, <code>:132-136</code>).</li>
+            <li>With AlarmKit available and allowed, every prayer set to Athan becomes an alarm, 30 days ahead (<code>:23</code>, <code>:160-178</code>), scheduled through the Swift plugin (<code>AthanAlarmPlugin.swift:64-82</code>, <code>:109-129</code>). That prayer then gets no notification, so it does not ring twice (<code>:210</code>).</li>
+            <li>The alarm needs a usage string, “So the athan can ring at prayer time, even on Silent.” (<code>Info.plist:70-71</code>). Below iOS 26 the plugin reports alarms as unavailable (<code>AthanAlarmPlugin.swift:48</code>), and notifications carry the athan.</li>
+          </ul>
+        </div>
+        <div class="st-demo">
+          <figure class="panel demo" id="d-athan" style="margin:0">
+            <div class="demo-head">
+              <p class="demo-title">What fits, and how far ahead it reaches</p>
+              <div class="seg" role="group" aria-label="Scenario" id="ios-sc"></div>
+            </div>
+            <div class="ios-in"><span class="tag-ill">Illustrative input</span> Cairo, 7 November 2026 at 06:00, default prayer settings, notifications allowed. Each button changes one setting.</div>
+            <div class="ios-tl" id="ios-tl" role="img" aria-label="Scheduled alerts placed by days from now"></div>
+            <div class="ios-axis"><span>now</span><span id="ios-axis-mid"></span><span id="ios-axis-end"></span></div>
+            <dl class="ios-counts ios-sum4" id="ios-sum">
+              <div><dt id="ios-t1">Notifications set</dt><dd id="ios-v1">0</dd></div>
+              <div><dt id="ios-t2">Athan</dt><dd id="ios-v2">0</dd></div>
+              <div><dt id="ios-t3">Reaches</dt><dd id="ios-v3">0</dd></div>
+            </dl>
+            <div class="ios-legend" id="ios-lg"></div>
+            <figcaption class="demo-note">Captured: the output of the app's own <code>AthanSchedulerService.reschedule()</code> and the prayer-time library, run in its test setup with fake device ports (the capture spec is not part of the app). Titles and times are as scheduled, in Cairo time.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" data-stage id="s-mushaf" aria-labelledby="h-mushaf">
+      <div class="wrap grid st-grid st-wide">
+        <div class="st-head panel" style="padding:24px 26px 26px">
+          <h2 id="h-mushaf"><span class="num" data-mark="4">4</span>A native reader behind one plugin</h2>
+          <p>The Mushaf tab is not a web page. It is the open-source quran-ios reader, in a fork the app pins by commit, shown over the web view and driven through a Capacitor plugin named <code>Mushaf</code>. The fork's own changes live in its repository, so this stage describes the app side only.</p>
+          <ul class="st-points">
+            <li>The contract is 14 methods and 4 events (<code>mushaf.plugin.ts:15-34</code>). The Swift side lists the same 14 (<code>MushafPlugin.swift:11-24</code>), and reports <code>pageChanged</code> and <code>closed</code> back to the web side (<code>:29-40</code>).</li>
+            <li>Opening checks first: if the chosen print's pages are not on the phone, the reader asks for the print, then carries on to the page you wanted (<code>MushafReader.swift:64-66</code>, <code>MushafReader+Prints.swift:71-77</code>).</li>
+            <li>Eight prints, in Android's order, each one zip fetched from where Android fetches it (<code>AndroidPrints.swift:46-55</code>). Onboarding picks Madinah Colored by default, as Android does (<code>onboarding.page.ts:25</code>), from the same S3 bucket as Android's <code>MadinaColoredPageProvider.kt:32</code>.</li>
+            <li>A Swift test pins the order and one zip per print (<code>AndroidPrintsTests.swift:6-26</code>). It needs a Mac and is not run here.</li>
+          </ul>
+        </div>
+        <div class="st-demo">
+          <figure class="panel demo" id="d-mushaf" style="margin:0">
+            <div class="demo-head">
+              <p class="demo-title">Eight prints, and the first open of one</p>
+              {{REPLAY}}
+            </div>
+            <div class="ios-shelf" id="ios-shelf" role="group" aria-label="Choose a print"></div>
+            <ol class="ios-open" id="ios-open">
+              <li data-k="check"><b>Pages on the phone?</b><span><code>isOnPhone</code> is false for a print that is not bundled or downloaded</span><em>No</em></li>
+              <li data-k="ask"><b>Ask for the print</b><span>The print picker opens over the reader, then the open carries on</span><em>Yes</em></li>
+              <li data-k="zip"><b>One zip</b><span id="ios-zip"></span><em class="ios-zipbar"><i id="ios-zipfill"></i></em></li>
+              <li data-k="read"><b>Reader opens</b><span>On the page you asked for, now from the phone</span><em>Open</em></li>
+            </ol>
+            <figcaption class="demo-note">Captured from the source: names, hosts, versions and sizes are the table in <code>AndroidPrints.swift</code> (its comment says the sizes were read from the servers on 2026-11-08). Which print is chosen and the progress bar are drawn. The seven prints other than Madinah Colored come from android.quran.com.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" data-stage id="s-extras" aria-labelledby="h-extras">
+      <div class="wrap grid st-grid st-wide">
+        <div class="st-head panel" style="padding:24px 26px 26px">
+          <h2 id="h-extras"><span class="num" data-mark="5">5</span>Lock screen, car and home screen, without the web view</h2>
+          <p>Audio, CarPlay and widgets can run while the web view is not on screen, so they read from native state: one shared player, a bundled library file, and a snapshot the app writes for the widgets.</p>
+          <ul class="st-points">
+            <li>One <code>AVPlayer</code> is shared by the web side and CarPlay, and owns the audio session so playback survives a locked screen (<code>AppAudioPlayer.swift:46-55</code>, <code>:94</code>). The lock screen card and its buttons come from <code>MPNowPlayingInfoCenter</code> and the remote commands (<code>:56</code>, <code>:85-111</code>), with seeking off for live radio (<code>:143</code>).</li>
+            <li>CarPlay is an audio scene (<code>Info.plist:341-345</code>) with two tabs, Reciters and Radio (<code>CarPlayContent.swift:61-67</code>). It keeps its own queue, because CarPlay can start the app with no web view (<code>CarQueue.swift:10-11</code>), and splits a long list into pages named by their first and last row (<code>CarPlayContent.swift:126-132</code>).</li>
+            <li>Six widgets live in the <code>AppWidgets</code> extension (<code>AppWidgetsBundle.swift:6-12</code>). They read a snapshot the app writes into an App Group (<code>Snapshot.swift:4-9</code>), holding a week of prayer times so they stay right for days without opening the app (<code>widget-snapshot.service.ts:25</code>).</li>
+            <li>The next prayer can also run as a Live Activity, which iOS ends after about 8 hours, so opening the app starts it again (<code>PrayerActivity.swift:14-26</code>).</li>
+          </ul>
+        </div>
+        <div class="st-demo">
+          <figure class="panel demo" id="d-extras" style="margin:0">
+            <div class="demo-head">
+              <p class="demo-title">CarPlay lists and widgets, from native state</p>
+              <div class="seg" role="group" aria-label="Surface">
+                <button type="button" data-x="car" aria-pressed="true">CarPlay lists</button>
+                <button type="button" data-x="wid" aria-pressed="false">Widgets</button>
+              </div>
+            </div>
+            <div class="ios-x" id="ios-x-car">
+              <div class="ios-car-ctl">
+                <label for="ios-rows">Rows a list can hold <span class="tag-ill">Illustrative input</span></label>
+                <input type="range" id="ios-rows" min="6" max="40" value="12">
+                <output id="ios-rows-out" for="ios-rows">12</output>
+              </div>
+              <p class="ios-car-sum" id="ios-car-sum" aria-live="polite"></p>
+              <div class="ios-car-pages" id="ios-car-pages"></div>
+            </div>
+            <div class="ios-x" id="ios-x-wid" hidden>
+              <ul class="ios-wid" id="ios-wid"></ul>
+            </div>
+            <figcaption class="demo-note">Drawn, not captured: Swift does not run here. Counts are read from the bundled <code>carplay-library.json</code> (142 reciters, 114 surahs, 134 stations). The paging rule is re-implemented in JavaScript from <code>CarPlayContent.swift:134-140</code>, and the real page size is set by CarPlay at run time, so the slider is only an input. Widget names, descriptions and sizes are the strings in the widget source.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="run" aria-labelledby="h-run">
+      <div class="wrap">
+        <div class="two">
+          <div class="panel box">
+            <h3>Limits at 1.0.1</h3>
+            <dl>
+              <div><dt>Athan alarms need iOS 26</dt><dd>Below it the athan is a 30 second notification that Silent mutes, and iOS keeps only 64 pending, so opening the app now and then extends them. The app's own help text says so.</dd></div>
+              <div><dt>Widgets need iOS 17</dt><dd>The extension targets iOS 17 while the app targets iOS 15 (<code>project.pbxproj:471</code>, <code>:598</code>).</dd></div>
+              <div><dt>The reader is Apple only</dt><dd>quran-ios is an Apple-platform library, so a build for another platform could not reuse it.</dd></div>
+            </dl>
+          </div>
+          <div class="panel box">
+            <h3 id="h-run">Try it</h3>
+            <p>Install it from the App Store, open the Mushaf tab and pick a print: the first open downloads it, and after that it reads offline. Then open the athan settings and set a location to see the alerts scheduled.</p>
+            <p><a class="btn btn-ink" href="https://apps.apple.com/app/id6832316549">Get it on the App Store</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {{PREV_NEXT}}
+  </div>

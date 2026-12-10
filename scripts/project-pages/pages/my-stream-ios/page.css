@@ -1,0 +1,111 @@
+/* My Stream iOS: every class is prefixed ios- */
+.ios-credit { padding-left: 12px; border-left: 4px solid var(--yellow); font-size: var(--fs-sm); color: var(--ink-2); }
+.ios-sub { margin: 18px 0 8px; font-size: 1.125rem; }
+.signs { grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr); }
+@media (max-width: 899px) { .signs { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hero: one call, layer by layer */
+.ios-chain { list-style: none; margin: 0; padding: 14px 16px 6px; display: grid; gap: 8px; }
+.ios-chain li { display: grid; grid-template-columns: 6.2em minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 10px 12px; background: var(--field); border: 1px solid var(--rule); border-left: 4px solid var(--rule); opacity: .35; transition: opacity .3s, border-color .3s; }
+.ios-chain li.on { opacity: 1; border-left-color: var(--g-ink); }
+.ios-chain li:last-child.on { border-left-color: var(--yellow); }
+.ios-chain b { font-size: var(--fs-sm); }
+.ios-chain span { min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+.ios-chain code { justify-self: start; font-size: 11.5px; }
+@media (max-width: 759px) { .ios-chain li { grid-template-columns: minmax(0, 1fr); } }
+
+/* 1. Ports */
+.ios-ports { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 14px 16px 6px; }
+.ios-port { display: grid; gap: 2px; min-width: 0; padding: 8px 10px 9px; text-align: left; background: var(--field); color: var(--ink); border: 1px solid var(--rule); border-left: 4px solid var(--blue); font: 500 12px/1.35 var(--sans); cursor: pointer; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s, background-color .2s; }
+.ios-port.in { opacity: 1; transform: none; }
+.js .ios-port:not(.in) { pointer-events: none; }
+.ios-port.is-own { border-left-color: var(--green); }
+.ios-port b { font: 600 12px var(--mono); overflow-wrap: anywhere; }
+.ios-port span { color: var(--ink-2); overflow-wrap: anywhere; }
+.ios-port em { font-style: normal; font-size: 11.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.ios-port:hover { background: var(--wash); }
+.ios-port[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 0; }
+.ios-scan { margin: 8px 16px 0; padding: 10px 12px; border-top: 1px solid var(--rule); font-size: var(--fs-sm); }
+.ios-scan b { font: 750 1.25rem/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+.ios-pick { display: grid; gap: 4px; margin: 10px 16px 16px; padding: 12px 14px; min-height: 5.6em; background: var(--sign); color: var(--t-fg); font-size: 13px; line-height: 1.6; }
+.ios-pick code { background: transparent; border-color: rgba(255, 255, 255, .25); color: #fff; font-size: 12px; }
+
+/* 2. Like Android */
+.ios-par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; padding: 16px 16px 0; align-items: start; }
+.ios-par-in { margin: 10px 0; font-size: var(--fs-xs); color: var(--ink-2); }
+.ios-two { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.ios-side { display: grid; gap: 2px; padding: 10px 12px; background: var(--field); border: 1px solid var(--rule); min-width: 0; }
+.ios-side small { color: var(--ink-2); font-size: var(--fs-xs); }
+.ios-side b { font-size: 14px; overflow-wrap: anywhere; }
+.ios-side span { font-size: 12.5px; color: var(--ink-2); }
+.ios-eq { font: 750 1.5rem/1 var(--sans); color: var(--green); }
+.ios-eq.is-bad { color: var(--red); }
+.ios-par-map canvas { display: block; width: 100%; height: auto; aspect-ratio: 179 / 89; image-rendering: pixelated; background: var(--field); border: 1px solid var(--rule); }
+.ios-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: var(--fs-xs); color: var(--ink-2); }
+.ios-key span { display: inline-flex; align-items: center; gap: 6px; }
+.ios-key i { width: 11px; height: 11px; border: 1px solid var(--paint-edge); }
+.ios-counts.ios-sum { margin: 16px 16px 0; }
+.ios-audit { margin: 0 16px 14px; }
+.ios-audit .bar-row { grid-template-columns: 9em minmax(0, 1fr) 3em; }
+.ios-audit .bar i { background: var(--g-ink); }
+.ios-sub { padding: 0 16px; }
+@media (max-width: 759px) { .ios-par { grid-template-columns: minmax(0, 1fr); } .ios-two { grid-template-columns: minmax(0, 1fr); } .ios-eq { text-align: center; } }
+
+/* 3. Athan */
+.ios-in { padding: 10px 16px; border-bottom: 1px solid var(--rule-soft); font-size: var(--fs-sm); color: var(--ink-2); }
+.ios-tl { position: relative; height: 58px; margin: 18px 18px 0; background: var(--field); border: 1px solid var(--rule); }
+.ios-tick { position: absolute; top: 6px; bottom: 6px; width: 3px; margin-left: -1px; background: var(--c); opacity: 0; transform: scaleY(.3); transition: opacity .25s, transform .25s; }
+.ios-tick.in { opacity: 1; transform: none; }
+.ios-axis { display: flex; justify-content: space-between; margin: 4px 18px 0; font: 500 11.5px var(--mono); color: var(--ink-2); }
+.ios-axis span:nth-child(2) { margin-left: auto; margin-right: auto; }
+.ios-counts.ios-sum4 { margin: 14px 16px 0; }
+.ios-k { display: inline-block; width: 10px; height: 10px; }
+#ios-lg { padding-bottom: 6px; }
+#ios-sc { max-width: 100%; }
+
+/* 4. Mushaf */
+.ios-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; padding: 14px 16px 6px; }
+.ios-print { display: grid; gap: 6px; min-width: 0; padding: 10px 12px; text-align: left; background: var(--field); color: var(--ink); border: 1px solid var(--rule); font: 500 13px/1.3 var(--sans); cursor: pointer; }
+.ios-print:hover { background: var(--wash); }
+.ios-print[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 0; background: color-mix(in srgb, var(--yellow) 26%, var(--field)); }
+.ios-print b { font-size: 13.5px; }
+.ios-print em { font: 500 11.5px var(--mono); font-style: normal; color: var(--ink-2); }
+.ios-mb { position: relative; height: 8px; background: var(--wash); }
+.ios-mb i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--g-ink); }
+.ios-open { list-style: none; margin: 8px 0 0; padding: 8px 16px 16px; display: grid; gap: 8px; }
+.ios-open li { display: grid; grid-template-columns: 11em minmax(0, 1fr) 5.5em; gap: 4px 12px; align-items: center; padding: 10px 12px; background: var(--field); border: 1px solid var(--rule); border-left: 4px solid var(--rule); opacity: .35; transition: opacity .3s, border-color .3s; }
+.ios-open li.on { opacity: 1; border-left-color: var(--g-ink); }
+.ios-open b { font-size: 14px; }
+.ios-open span { min-width: 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.ios-open code { font-size: 11.5px; }
+.ios-open em { font-style: normal; font-weight: 700; font-size: 13px; text-align: right; }
+.ios-zipbar { position: relative; height: 10px; background: var(--wash); align-self: center; }
+.ios-zipbar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--green); transition: width 1s linear; }
+@media (max-width: 759px) { .ios-open li { grid-template-columns: minmax(0, 1fr); } .ios-open em { text-align: left; } }
+
+/* 5. Extras */
+.ios-x { padding: 16px; }
+.ios-car-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: var(--fs-sm); }
+.ios-car-ctl input { flex: 1 1 160px; min-width: 0; accent-color: var(--ink); }
+.ios-car-ctl output { font: 700 1rem var(--mono); min-width: 2ch; }
+.ios-car-sum { margin: 12px 0; font-size: var(--fs-sm); }
+.ios-car-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.ios-folder { min-width: 0; padding: 9px 12px; background: var(--sign); color: var(--t-fg); font-size: 12.5px; animation: ios-in .3s both; animation-delay: calc(var(--k) * 25ms); }
+.ios-folder span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ios-wid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.ios-wid li { display: grid; gap: 4px; padding: 12px; background: var(--field); border: 1px solid var(--rule); border-left: 4px solid var(--yellow); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.ios-wid li.in { opacity: 1; transform: none; }
+.ios-wid b { font-size: 15px; }
+.ios-wid span { font-size: 13px; }
+.ios-wid em { font-style: normal; font-size: 12px; color: var(--ink-2); }
+.ios-wid code { justify-self: start; font-size: 11px; }
+@keyframes ios-in { from { opacity: 0; transform: translateY(4px); } }
+
+.ios-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.ios-counts div { padding: 10px 12px 12px 0; }
+.ios-counts dt { font-size: var(--fs-xs); color: var(--ink-2); }
+.ios-counts dd { margin: 2px 0 0; font: 750 1.5rem/1.1 var(--sans); font-variation-settings: "wdth" 90; font-variant-numeric: tabular-nums; }
+.ios-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px 6px; font-size: var(--fs-xs); color: var(--ink-2); }
+.ios-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ios-axes { margin-top: 6px; font-size: var(--fs-xs); color: var(--ink-2); }
+@media (max-width: 539px) { .ios-counts { grid-template-columns: minmax(0, 1fr); } .ios-counts div { padding-top: 6px; padding-bottom: 6px; } }
