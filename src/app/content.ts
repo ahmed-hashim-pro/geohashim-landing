@@ -6,6 +6,7 @@ export interface SiteContent {
     product: string;
     mushaf: string;
     quranAndroid: string;
+    quranIos: string;
     github: string;
     linkedin: string;
     canonical: string;
@@ -32,6 +33,7 @@ export interface SiteContent {
 const PRODUCT_URL = 'https://feed.geohashim.com';
 const MUSHAF_URL = 'https://mushaf.geohashim.com';
 const QURAN_ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.medoapps.www.onlinequran';
+const QURAN_IOS_URL = 'https://apps.apple.com/app/id6832316549';
 const GITHUB_URL = 'https://github.com/ahmed-hashim-pro';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ahmed-hashim-8760ab108/';
 const CANONICAL = 'https://geohashim.com';
@@ -46,6 +48,7 @@ export const SITE: SiteContent = {
     product: PRODUCT_URL,
     mushaf: MUSHAF_URL,
     quranAndroid: QURAN_ANDROID_URL,
+    quranIos: QURAN_IOS_URL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
     canonical: CANONICAL,
@@ -79,11 +82,11 @@ export const SITE: SiteContent = {
   },
   legal: {
     privacy: {
-      updated: '2026-10-07',
+      updated: '2026-12-10',
       sections: [
         {
           heading: 'What this page covers',
-          body: 'This page covers this site, geohashim.com (landing.geohashim.com serves the same pages). My Stream, Mushaf and the Android app are separate services and are not covered here.',
+          body: 'This page covers this site, geohashim.com (landing.geohashim.com serves the same pages). My Stream, Mushaf and the Android and iPhone apps are separate services and are not covered here.',
         },
         {
           heading: 'What this site collects',
@@ -104,7 +107,7 @@ export const SITE: SiteContent = {
       ],
     },
     terms: {
-      updated: '2026-10-07',
+      updated: '2026-12-10',
       sections: [
         {
           heading: 'What this site is',
@@ -112,7 +115,7 @@ export const SITE: SiteContent = {
         },
         {
           heading: 'Code and projects',
-          body: 'The open-source repositories shown here live on GitHub, and each repository\'s own licence applies to its code. My Stream, Mushaf and the Android app are separate services and are not covered by this page.',
+          body: 'The open-source repositories shown here live on GitHub, and each repository\'s own licence applies to its code. My Stream, Mushaf and the Android and iPhone apps are separate services and are not covered by this page.',
         },
         {
           heading: 'Demos',

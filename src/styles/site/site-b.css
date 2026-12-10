@@ -112,6 +112,7 @@ h4 { font-size: 23px; line-height: 1.1; margin: 10px 0 18px; }
 .prod-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
 .prod-pair .prod { display: flex; flex-direction: column; }
 .prod-pair .btn-row { margin-top: auto; padding-top: 22px; }
+.prod-trio .prod:first-child { grid-column: 1 / -1; }
 
 /* My Stream: the live pipeline */
 .ms { --ms-g: 216px; --ms-col: 112px; margin: 0 0 22px; }

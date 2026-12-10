@@ -66,6 +66,7 @@ export class LandingPage implements OnInit {
         SITE.urls.product,
         SITE.urls.mushaf,
         SITE.urls.quranAndroid,
+        SITE.urls.quranIos,
       ],
     });
 
@@ -102,6 +103,18 @@ export class LandingPage implements OnInit {
       applicationCategory: 'ReferenceApplication',
       operatingSystem: 'Android',
       description: 'Quran reader for Android with recitation audio, bookmarks, and offline reading.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      author: { '@type': 'Person', name: 'Ahmed Hashim' },
+    });
+
+    this.seo.applyJsonLd('quran-ios', {
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      name: 'My Stream – Quran & Athan',
+      url: SITE.urls.quranIos,
+      applicationCategory: 'ReferenceApplication',
+      operatingSystem: 'iOS',
+      description: 'Quran app for iPhone with a Mushaf reader, reciters, athan alerts, Qibla, athkar and home screen widgets.',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       author: { '@type': 'Person', name: 'Ahmed Hashim' },
     });
