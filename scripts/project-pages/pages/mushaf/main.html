@@ -37,7 +37,7 @@
 <span class="out">&lt;title&gt;الفاتحة - صفحة 1
 og:image" content="https://android.quran.com/data/width_1260/page001.png</span></div>
             </div>
-            <p class="term-cap">Real output from the live site, October 2026. The tap session runs the reader's own hit-test code offline on the bundled geometry; the tap positions are illustrative.</p>
+            <p class="term-cap">Real output from the live site, December 2026. The tap session runs the reader's own hit-test code offline on the bundled geometry; the tap positions are illustrative.</p>
           </div>
         </div>
 
@@ -284,7 +284,7 @@ og:image" content="https://android.quran.com/data/width_1260/page001.png</span><
       <div class="wrap">
         <div class="sec-head panel">
           <h2 id="h-measured">Measured on the live site</h2>
-          <p>The repo documents no benchmarks. These are byte counts from the live site, its two third-party sources and the bundled data, taken in October 2026.</p>
+          <p>The repo documents no benchmarks. These are byte counts from the live site, its two third-party sources and the bundled data, taken in December 2026.</p>
         </div>
         <div class="measured" id="measured" data-reveal>
           <article class="panel m-card">
@@ -305,13 +305,13 @@ og:image" content="https://android.quran.com/data/width_1260/page001.png</span><
               <div class="bar-row"><span>As stored</span><span class="bar"><i style="--w:100%"></i></span><span>346 kB</span></div>
               <div class="bar-row"><span>As sent</span><span class="bar"><i style="--w:35%"></i></span><span>121 kB</span></div>
             </div>
-            <p>346,322 bytes, sent as 121,179 with brotli. The service worker also prefetches the 95 files of the app shell.</p>
+            <p>346,322 bytes, sent as 120,796 with brotli. The service worker also prefetches the 98 files of the app shell.</p>
           </article>
           <article class="panel m-card">
             <h3>What the server sends</h3>
             <p>The page list is prerendered. Each page is rendered on the server when asked, so a shared link arrives titled, with its own preview image.</p>
             <div class="tally"><span>Index: prerendered</span><span>Page: server-rendered</span></div>
-            <p>A rendered page is about 40.5 kB of HTML. If server rendering takes over 10 seconds, the server sends the client-rendered shell instead.</p>
+            <p>A rendered page is about 41.6 kB of HTML. If server rendering takes over 10 seconds, the server sends the client-rendered shell instead.</p>
           </article>
         </div>
       </div>
