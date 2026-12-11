@@ -3,9 +3,11 @@
 .mu-band { fill: var(--wash); stroke: var(--ink); stroke-width: 1; }
 .mu-r-cap { font: 650 12px var(--sans); fill: var(--ink-2); }
 .mu-tick line { stroke: var(--ink); stroke-width: 1.5; }
+.mu-stick line { stroke: var(--ink-2); stroke-width: 0.8; }
+.mu-r-key { stroke: var(--ink-2); stroke-width: 0.8; }
 .mu-tick text { font: 500 11px var(--mono); fill: var(--ink-2); }
-.mu-tick, .mu-pin { transition: opacity .3s; }
-.mu-tick.is-off, .mu-pin.is-off { opacity: 0; }
+.mu-tick, .mu-stick, .mu-pin { transition: opacity .3s; }
+.mu-tick.is-off, .mu-stick.is-off, .mu-pin.is-off { opacity: 0; }
 .mu-r-page { font: 500 11px var(--mono); fill: var(--ink-2); }
 .mu-pin line { stroke: var(--paint-edge); stroke-width: 3; }
 .mu-pin circle { fill: var(--yellow); stroke: var(--paint-edge); stroke-width: 1.5; }

@@ -69,7 +69,8 @@ og:image" content="https://android.quran.com/data/width_1260/page001.png</span><
           <h2 id="h-find"><span class="num" data-mark="1">1</span>Find the page</h2>
           <p>Every way into the reader ends at the same address, <code>/tabs/mushaf/page/n</code>, with n from 1 to 604. The index, the search results, bookmarks and shared links all resolve to a page number first.</p>
           <ul class="st-points">
-            <li>The juz list is a table of start pages that ships with the app, so opening a juz needs no request.</li>
+            <li>The juz and surah lists are both tables of start pages that ship with the app, so opening either needs no request. Since November the surah table is taken from the bundled geometry, and all 114 entries match it.</li>
+            <li>Before that fix, Ash-Shura opened a page early, and Al-Falaq and An-Nas opened at page 1.</li>
             <li>Ayah search is the one way in that needs a request: it asks alquran.cloud, then looks up the exact page of each of the first 30 matches. The one you pick opens with that ayah highlighted.</li>
             <li>Jump to page accepts 1 to 604. Anything else closes the dialog and leaves you where you were.</li>
             <li>The server names each page before it reaches the browser, from the same bundled geometry, and sets the link preview image to that page.</li>
@@ -78,20 +79,21 @@ og:image" content="https://android.quran.com/data/width_1260/page001.png</span><
         <div class="st-demo">
           <figure class="g-panel demo" id="d-find" style="margin:0">
             <div class="demo-head">
-              <p class="demo-title">604 pages, 30 juz, one route</p>
+              <p class="demo-title">604 pages, 30 juz, 114 surahs, one route</p>
               {{REPLAY}}
             </div>
             <div class="demo-body">
-              <div class="mu-ruler" id="mu-ruler"><svg id="mu-ruler-svg" role="img" aria-label="The 604 pages with the start page of each of the 30 juz marked"></svg></div>
-              <p class="mu-count" id="mu-juz-count" aria-live="polite">30 of 30 juz start pages match the bundled geometry</p>
+              <div class="mu-ruler" id="mu-ruler"><svg id="mu-ruler-svg" role="img" aria-label="The 604 pages with the start page of each of the 30 juz and 114 surahs marked"></svg></div>
+              <p class="mu-count" id="mu-juz-count" aria-live="polite">30 of 30 juz and 114 of 114 surah start pages match the bundled geometry</p>
               <ol class="mu-ways" id="mu-ways">
                 <li data-k="juz"><span class="mu-way-in">Juz 30 in the index</span><span class="mu-way-arrow" aria-hidden="true"></span><code>/tabs/mushaf/page/582</code><span class="mu-way-out">Table lookup, no request</span></li>
+                <li data-k="surah"><span class="mu-way-in">Surah An-Nas in the index</span><span class="mu-way-arrow" aria-hidden="true"></span><code>/tabs/mushaf/page/604</code><span class="mu-way-out">Table lookup, no request</span></li>
                 <li data-k="jump"><span class="mu-way-in">Jump to page 300 <span class="tag-ill">Illustrative input</span></span><span class="mu-way-arrow" aria-hidden="true"></span><code>/tabs/mushaf/page/300</code><span class="mu-way-out">Inside 1 to 604, opens</span></li>
                 <li data-k="bad" class="is-no"><span class="mu-way-in">Jump to page 605 <span class="tag-ill">Illustrative input</span></span><span class="mu-way-arrow" aria-hidden="true"></span><code>no change</code><span class="mu-way-out">Outside 1 to 604, the dialog just closes</span></li>
                 <li data-k="link"><span class="mu-way-in">A shared link</span><span class="mu-way-arrow" aria-hidden="true"></span><code>/tabs/mushaf/page/2</code><span class="mu-way-out">Titled on the server: <span class="mu-ar" lang="ar" dir="rtl">البقرة - صفحة 2</span></span></li>
               </ol>
             </div>
-            <figcaption class="demo-note">Juz start pages are the reader's own table, each checked against the first ayah of that juz in the bundled geometry file. The page 2 title is the live server's output. The jump inputs are illustrative; the 1 to 604 check is the reader's.</figcaption>
+            <figcaption class="demo-note">The juz and surah start pages are the reader's own tables, each checked against the first ayah in the bundled geometry file. The page 2 title is the live server's output. The jump inputs are illustrative; the 1 to 604 check is the reader's.</figcaption>
           </figure>
         </div>
       </div>
@@ -324,6 +326,7 @@ og:image" content="https://android.quran.com/data/width_1260/page001.png</span><
               <div><dt>Zoom and two-page view on phones</dt><dd>Their buttons are hidden at 768 px wide and below.</dd></div>
               <div><dt>Swipes in some places</dt><dd>Ignored within 20 px of the screen edge, which belongs to the iOS back gesture, and while the page is zoomed in.</dd></div>
               <div><dt>An unbounded text cache</dt><dd>The last 100 replies, up to 30 days old, and no more.</dd></div>
+              <div><dt>Other prints</dt><dd>Settings lists Qaloon, Naskh and Warsh beside Madani, but the web draws Madani only. The choice is kept for when they arrive.</dd></div>
               <div><dt>Long search result lists</dt><dd>The first 30 matches, each needing its own page lookup.</dd></div>
             </dl>
           </div>
@@ -334,6 +337,7 @@ og:image" content="https://android.quran.com/data/width_1260/page001.png</span><
               <li>Go straight to any page: <code>/tabs/mushaf/page/1</code> to <code>/tabs/mushaf/page/604</code>.</li>
               <li>On a screen 1024 px or wider, pages open as a two-page spread. Drag across it to turn the page.</li>
               <li>Tap an ayah on the page to play, copy, share, bookmark, translate it or read its tafseer.</li>
+              <li>On an Android phone, a banner offers the Android app. Closing it hides it for two weeks.</li>
             </ul>
             <p>A first visit starts with a short welcome screen.</p>
             <p class="btn-row"><a class="btn btn-ink" href="https://mushaf.geohashim.com/tabs/mushaf">Open Mushaf</a></p>

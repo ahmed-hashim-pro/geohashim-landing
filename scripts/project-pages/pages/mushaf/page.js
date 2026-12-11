@@ -1,4 +1,4 @@
-/* Bundled data: line boxes for pages 1, 2 and 50 from the reader's ayahinfo.json, its juz table, and the API check */
+/* Bundled data: line boxes for pages 1, 2 and 50 from the reader's ayahinfo.json, its juz and surah tables, and the API check */
 const MU = /*@@DATA:geometry@@*/;
 
 /* Hero terminal: real captures from the live site, and the reader's hit test run offline */
@@ -39,15 +39,15 @@ const MU_NAT_W = 1260, MU_NAT_H = 2038;
 const MU_fmt = v => String(+v.toFixed(1));
 const MU_onResize = fn => { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fn, 150); }); };
 
-/* 1. Find the page: the juz table on a 604-page ruler, and four ways in */
+/* 1. Find the page: the juz and surah tables on a 604-page ruler, and four ways in */
 (() => {
   const el = $('#d-find'), box = $('#mu-ruler'), svg = $('#mu-ruler-svg'), count = $('#mu-juz-count');
   const ways = $$('#mu-ways li');
-  const AT = { juz: 582, jump: 300, bad: 605, link: 2 };
-  let ticks = [], pins = {};
+  const AT = { juz: 582, surah: 604, jump: 300, bad: 605, link: 2 };
+  let ticks = [], sticks = [], pins = {};
   function build() {
     const W = Math.max(280, box.clientWidth), wide = W >= 620;
-    const L = 10, R = 26, H = 110, bandY = 40, bandH = 14;
+    const L = 10, R = 26, H = 146, bandY = 40, bandH = 14;
     const x = p => L + (p - 1) / 603 * (W - L - R);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.setAttribute('height', H);
@@ -55,6 +55,10 @@ const MU_onResize = fn => { let t = 0; addEventListener('resize', () => { clearT
     svg.appendChild(svgEl('rect', { class: 'mu-band', x: L, y: bandY, width: W - L - R, height: bandH }));
     const cap = svgEl('text', { class: 'mu-r-cap', x: L, y: 10 }); cap.textContent = 'Juz starts';
     svg.appendChild(cap);
+    // Legend for the thinner row hanging under the band.
+    svg.appendChild(svgEl('line', { class: 'mu-r-key', x1: L + 84, x2: L + 84, y1: 2, y2: 12 }));
+    const cap2 = svgEl('text', { class: 'mu-r-cap', x: L + 92, y: 10 }); cap2.textContent = 'Surah starts';
+    svg.appendChild(cap2);
     ticks = MU.juz.map((p, i) => {
       const g = svgEl('g', { class: 'mu-tick' });
       g.appendChild(svgEl('line', { x1: x(p), x2: x(p), y1: bandY - 12, y2: bandY + bandH }));
@@ -64,7 +68,13 @@ const MU_onResize = fn => { let t = 0; addEventListener('resize', () => { clearT
       svg.appendChild(g);
       return g;
     });
-    for (const p of [1, 100, 200, 300, 400, 500, 604]) {
+    sticks = MU.surah.map(p => {
+      const g = svgEl('g', { class: 'mu-stick' });
+      g.appendChild(svgEl('line', { x1: x(p), x2: x(p), y1: bandY + bandH, y2: bandY + bandH + 9 }));
+      svg.appendChild(g);
+      return g;
+    });
+    for (const p of (wide ? [1, 100, 200, 300, 400, 500, 604] : [1, 200, 300, 400, 500, 604])) {
       const t = svgEl('text', { class: 'mu-r-page', x: x(p), y: H - 4, 'text-anchor': p === 1 ? 'start' : p === 604 ? 'end' : 'middle' });
       t.textContent = p === 1 ? 'page 1' : String(p);
       svg.appendChild(t);
@@ -74,29 +84,36 @@ const MU_onResize = fn => { let t = 0; addEventListener('resize', () => { clearT
       const bad = k === 'bad';
       const g = svgEl('g', { class: `mu-pin${bad ? ' is-no' : ''}` });
       const px = x(p);
-      g.appendChild(svgEl('line', { x1: px, x2: px, y1: bad ? bandY - 12 : bandY - 2, y2: bandY + bandH + 12 }));
-      g.appendChild(svgEl('circle', { cx: px, cy: bandY + bandH + 16, r: 4.5 }));
-      // 605 sits past the last page, so its label goes in the right margin, clear of 582's.
+      // 604 sits a page from 605, so its pin runs lower to keep the two markers apart.
+      const low = k === 'surah' ? 18 : 0;
+      g.appendChild(svgEl('line', { x1: px, x2: px, y1: bad ? bandY - 12 : bandY - 2, y2: bandY + bandH + 26 + low }));
+      g.appendChild(svgEl('circle', { cx: px, cy: bandY + bandH + 30 + low, r: 4.5 }));
+      // 605 sits past the last page, so its label goes in the right margin, clear of 582's. 604 sits one line lower than 582, so the two labels never meet.
       const t = bad ? svgEl('text', { x: px + 4, y: bandY - 16, 'text-anchor': 'start' })
-        : svgEl('text', { x: px, y: bandY + bandH + 36, 'text-anchor': p > 560 ? 'end' : p < 40 ? 'start' : 'middle' });
+        : svgEl('text', { x: px, y: bandY + bandH + (k === 'surah' ? 72 : 50), 'text-anchor': p > 560 ? 'end' : p < 40 ? 'start' : 'middle' });
       t.textContent = String(p);
       g.appendChild(t);
       svg.appendChild(g);
       pins[k] = g;
     }
   }
-  const setTicks = n => { ticks.forEach((g, i) => g.classList.toggle('is-off', i >= n)); count.textContent = `${n} of 30 juz start pages match the bundled geometry`; };
+  const setTicks = (n, m) => {
+    ticks.forEach((g, i) => g.classList.toggle('is-off', i >= n));
+    sticks.forEach((g, i) => g.classList.toggle('is-off', i >= m));
+    count.textContent = `${n} of 30 juz and ${m} of 114 surah start pages match the bundled geometry`;
+  };
   const setWays = n => ways.forEach((li, i) => { li.classList.toggle('is-off', i >= n); pins[li.dataset.k].classList.toggle('is-off', i >= n); });
-  let state = { t: 30, w: ways.length };
-  const render = () => { setTicks(state.t); setWays(state.w); };
+  let state = { t: 30, s: 114, w: ways.length };
+  const render = () => { setTicks(state.t, state.s); setWays(state.w); };
   build();
   MU_onResize(() => { build(); render(); });
   demo(el, {
-    reset() { state = { t: 0, w: 0 }; render(); },
-    final() { state = { t: 30, w: ways.length }; render(); },
+    reset() { state = { t: 0, s: 0, w: 0 }; render(); },
+    final() { state = { t: 30, s: 114, w: ways.length }; render(); },
     async play(me) {
       await wait(400, me);
       for (let i = 1; i <= 30; i++) { state.t = i; render(); await wait(55, me); }
+      for (let i = 1; i <= 114; i++) { state.s = i; render(); await wait(8, me); }
       await wait(500, me);
       for (let i = 1; i <= ways.length; i++) { state.w = i; render(); await wait(850, me); }
     }
